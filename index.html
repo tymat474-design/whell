@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🎯 عجلة الحظ</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      background-color: #f0f0f0;
+    }
+    input, button {
+      margin-top: 20px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #ff4081;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #wheelSection {
+      display: none;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎯 أدخل الكود للعب</h2>
+  <input type="text" id="accessCode" placeholder="أدخل الكود هنا">
+  <br>
+  <button onclick="checkCode()">تحقق</button>
+  <p id="error" style="color:red;"></p>
+
+  <div id="wheelSection">
+    <canvas id="wheel" width="300" height="300"></canvas>
+    <br>
+    <button onclick="spinWheel()">اضغطي للدوران</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const allowedCodes = ["tayma123", "vip2025", "groupwin"]; // الكودات المسموحة
+
+    function checkCode() {
+      const code = document.getElementById("accessCode").value.trim();
+      if (allowedCodes.includes(code)) {
+        document.getElementById("wheelSection").style.display = "block";
+        document.getElementById("error").innerText = "";
+      } else {
+        document.getElementById("error").innerText = "❌ الكود غير صحيح";
+      }
+    }
+
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    const segments = ["🎁 جائزة", "🔄 فرصة أخرى", "😢 لا شيء", "💸 خصم", "🎉 مفاجأة"];
+    const colors = ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0", "#9966FF"];
+    let startAngle = 0;
+
+    function drawWheel() {
+      const segmentAngle = (2 * Math.PI) / segments.length;
+      for (let i = 0; i < segments.length; i++) {
+        ctx.beginPath();
+        ctx.moveTo(150, 150);
+        ctx.arc(150, 150, 150, startAngle, startAngle + segmentAngle);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(150, 150);
+        ctx.rotate(startAngle + segmentAngle / 2);
+        ctx.fillStyle = "#fff";
+        ctx.font = "14px Arial";
+        ctx.fillText(segments[i], 60, 0);
+        ctx.restore();
+        startAngle += segmentAngle;
+      }
+    }
+
+    drawWheel();
+
+    function spinWheel() {
+      const randomIndex = Math.floor(Math.random() * segments.length);
+      document.getElementById("result").innerText = `النتيجة: ${segments[randomIndex]}`;
+    }
+  </script>
+</body>
+    </html>
